@@ -21,7 +21,8 @@ export const useAuthStore = defineStore('authStore', () => {
 
   const initializeAuth = async () => {
     console.log('initializeAuth')
-    onAuthStateChanged(auth, async (firebaseUser) => {
+    return new Promise((resolve)=>{
+      onAuthStateChanged(auth, async (firebaseUser) => {
       if (firebaseUser) {
         user.value = firebaseUser
         await fetchUserRole(firebaseUser.uid);
@@ -29,6 +30,8 @@ export const useAuthStore = defineStore('authStore', () => {
       } else {
         clearUser()
       }
+      resolve()
+    })
     })
   }
 

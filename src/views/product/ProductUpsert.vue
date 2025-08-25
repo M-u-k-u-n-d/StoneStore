@@ -60,12 +60,13 @@
           <div class="mb-3">
             <label class="form-label">Image</label>
             <div class="input-group">
-              <input type="file" class="form-control" />
+              <input type="file" class="form-control" 
+              @change="handleImageUpload" :disabled="isImageLoading" />
             </div>
           </div>
           <div class="pt-3">
-            <button class="btn btn-success m-2 w-25" :disabled="loading">
-              <span v-if="loading" class="spinner-border spinner-border-sm me-2"></span>Submit
+            <button class="btn btn-success m-2 w-25" :disabled="loading || isImageLoading">
+              <span v-if="loading || isImageLoading" class="spinner-border spinner-border-sm me-2"></span>Submit
             </button>
             <router-link :to="{name:APP_ROUTES_NAMES.PRODUCT_LIST}" class="btn btn-secondary m-2 w-25"> Cancel </router-link>
           </div>
@@ -73,7 +74,7 @@
       </div>
       <div class="col-3">
         <img
-          :src="`https://placehold.co/600x400`"
+          :src="productObj.image"
           class="img-fluid w-100 m-3 p-3 rounded"
           alt="Product
         preview"
@@ -89,6 +90,9 @@ import { PRODUCT_CATEGORIES } from '@/constants/appConstants'
 import { useSwal } from '@/utility/useSwal'
 import productService from '@/services/productService'
 import { APP_ROUTES_NAMES } from '@/constants/routeNames'
+import { uploadToCouldinary } from '@/utility/cloudinary'
+
+const isImageLoading = ref(false);
 const { showSuccess, showError, showConfirm } = useSwal()
 const router = useRouter();
 const route = useRoute();
@@ -158,6 +162,22 @@ async function handleSubmit() {
     console.log(e)
   } finally {
     loading.value = false
+  }
+}
+
+async function handleImageUpload(event){
+  const file = event.target.files[0];
+  if(!file) return;
+
+  try{
+    isImageLoading.value = true;
+    const imageUrl = await uploadToCouldinary(file);
+    productObj.image = imageUrl
+  }catch(err){
+    console.log(err);
+    throw err;
+  }finally{
+    isImageLoading.value=false;
   }
 }
 </script>

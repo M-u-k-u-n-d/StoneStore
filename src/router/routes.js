@@ -9,6 +9,7 @@ import NotFound from '@/views/auth/NotFound.vue'
 import ProductList from '@/views/product/ProductList.vue'
 import ProductUpsert from '@/views/product/ProductUpsert.vue'
 import { useAuthStore } from '@/stores/authStore'
+import { onMounted, onUnmounted } from 'vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -71,8 +72,11 @@ router.beforeEach(async (toString, from) => {
   }
 })
 
+
 function isAdmin() {
   const authStore = useAuthStore();
+  console.log("isAdmin is active",authStore.isAuthenticated);
+  
   if (authStore.isAuthenticated) {
     if (authStore.isAdmin) {
       return true;
@@ -83,6 +87,7 @@ function isAdmin() {
     return { name: APP_ROUTES_NAMES.SIGN_IN }
   }
 }
+
 function isAuthenticated() {
   const authStore = useAuthStore()
   if (authStore.isAuthenticated) {

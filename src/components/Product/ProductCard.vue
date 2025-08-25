@@ -3,7 +3,7 @@
     <div class="card h-100 border">
       <div class="position-relative">
         <img
-          :src="product.img || `https://placehold.co/600x400`"
+          :src="product.image || `https://placehold.co/600x400`"
           class="card-img-top object-fit-cover"
           style="height: 200px"
         />
